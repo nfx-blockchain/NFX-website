@@ -1,0 +1,312 @@
+.roadmap {
+  position: relative;
+  padding: 6rem 0;
+  background: #05050f;
+  overflow: hidden;
+}
+
+.roadmap__container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.roadmap__header {
+  text-align: center;
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roadmap__header--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.roadmap__title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 1rem;
+}
+
+.roadmap__desc {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.roadmap__track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-left: 40px;
+}
+
+.roadmap__track-line {
+  position: absolute;
+  left: 13px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 2px;
+}
+
+.roadmap__track-progress {
+  width: 100%;
+  background: linear-gradient(to bottom, rgba(0, 240, 255, 0.35), rgba(176, 0, 255, 0.05));
+  border-radius: 2px;
+  transition: height 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roadmap__phase {
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roadmap__phase--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.roadmap__phase-marker {
+  position: absolute;
+  left: -40px;
+  top: 18px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roadmap__phase-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  z-index: 2;
+  transition: all 0.3s;
+}
+
+.roadmap__phase--completed .roadmap__phase-dot {
+  width: 12px;
+  height: 12px;
+}
+
+.roadmap__phase--active .roadmap__phase-dot {
+  width: 12px;
+  height: 12px;
+}
+
+.roadmap__phase-pulse {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  animation: phasePulse 2.5s ease-in-out infinite;
+}
+
+.roadmap__phase-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.roadmap__phase-card:hover {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.roadmap__phase--completed .roadmap__phase-card:hover {
+  border-color: rgba(0, 240, 255, 0.2);
+  background: rgba(0, 240, 255, 0.03);
+}
+
+.roadmap__phase--active .roadmap__phase-card:hover {
+  border-color: rgba(176, 0, 255, 0.2);
+  background: rgba(176, 0, 255, 0.03);
+}
+
+.roadmap__phase--expanded .roadmap__phase-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.roadmap__phase--expanded.roadmap__phase--completed .roadmap__phase-card {
+  border-color: rgba(0, 240, 255, 0.2);
+  background: rgba(0, 240, 255, 0.04);
+  box-shadow: 0 4px 24px rgba(0, 240, 255, 0.05);
+}
+
+.roadmap__phase--expanded.roadmap__phase--active .roadmap__phase-card {
+  border-color: rgba(176, 0, 255, 0.2);
+  background: rgba(176, 0, 255, 0.04);
+  box-shadow: 0 4px 24px rgba(176, 0, 255, 0.05);
+}
+
+.roadmap__phase--upcoming .roadmap__phase-card {
+  opacity: 0.55;
+}
+
+.roadmap__phase--upcoming .roadmap__phase-card:hover {
+  opacity: 0.75;
+}
+
+.roadmap__phase-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.roadmap__phase-number {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  opacity: 0.5;
+  min-width: 30px;
+  flex-shrink: 0;
+}
+
+.roadmap__phase-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.roadmap__phase-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+.roadmap__phase-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roadmap__phase--upcoming .roadmap__phase-title {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.roadmap__phase-badge {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.roadmap__phase-badge--completed {
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.roadmap__phase-badge--active {
+  color: #b000ff;
+  background: rgba(176, 0, 255, 0.1);
+}
+
+.roadmap__phase-badge--upcoming {
+  color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.roadmap__phase-chevron {
+  color: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+}
+
+.roadmap__phase-chevron--open {
+  transform: rotate(180deg);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.roadmap__phase-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s, padding 0.3s;
+  opacity: 0;
+  padding-top: 0;
+}
+
+.roadmap__phase-body--open {
+  max-height: 200px;
+  opacity: 1;
+  padding-top: 0.75rem;
+}
+
+.roadmap__phase-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-left: 30px;
+}
+
+.roadmap__phase-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.roadmap__phase-item-icon {
+  width: 14px;
+  text-align: center;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+}
+
+@keyframes phasePulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.8); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .roadmap {
+    padding: 4rem 0;
+  }
+  .roadmap__track {
+    padding-left: 32px;
+  }
+  .roadmap__phase-marker {
+    left: -32px;
+  }
+  .roadmap__phase-number {
+    display: none;
+  }
+}

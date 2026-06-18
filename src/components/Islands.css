@@ -1,0 +1,312 @@
+.islands {
+  position: relative;
+  padding: 8rem 0;
+  background: #08081a;
+  overflow: hidden;
+}
+
+.islands__cosmic-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 240, 255, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(140, 0, 255, 0.015) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 90%, rgba(176, 0, 255, 0.01) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.islands__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.islands__header {
+  text-align: center;
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.islands__header--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.islands__title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 1rem;
+}
+
+.islands__desc {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.islands__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.islands__visual {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.islands__visual--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.islands__canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 2.5rem;
+  aspect-ratio: 1;
+}
+
+.islands__canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.islands__canvas-ring {
+  position: absolute;
+  inset: -14px;
+  border: 1px solid rgba(0, 240, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ringPulse 6s ease-in-out infinite;
+}
+
+.islands__canvas-ring--2 {
+  inset: -28px;
+  border-color: rgba(176, 0, 255, 0.05);
+  animation-delay: -2s;
+  animation-duration: 8s;
+}
+
+.islands__canvas-ring--3 {
+  inset: -42px;
+  border-color: rgba(100, 0, 200, 0.04);
+  animation-delay: -4s;
+  animation-duration: 10s;
+}
+
+.islands__levels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.islands__level {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+  text-align: left;
+  overflow: hidden;
+}
+
+.islands__level:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.islands__level--active {
+  background: rgba(0, 240, 255, 0.06);
+  border-color: rgba(0, 240, 255, 0.2);
+  color: #fff;
+  padding-left: 1.25rem;
+}
+
+.islands__level-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: all 0.4s;
+}
+
+.islands__level--active .islands__level-dot {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.islands__level-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  min-width: 70px;
+}
+
+.islands__level-desc {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+}
+
+.islands__level-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  animation: levelBarIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.islands__info {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+.islands__info--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.islands__info-block {
+  margin-bottom: 2rem;
+}
+
+.islands__info-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.islands__info-text {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.islands__lots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.islands__lot {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  align-items: center;
+  font-size: 0.85rem;
+  transition: border-color 0.3s;
+}
+
+.islands__lot:hover {
+  border-color: rgba(0, 240, 255, 0.15);
+}
+
+.islands__lot-size {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: #00f0ff;
+}
+
+.islands__lot-use {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.islands__lot-price {
+  font-family: 'JetBrains Mono', monospace;
+  color: #b000ff;
+  font-size: 0.8rem;
+}
+
+.islands__rules {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.islands__rules li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.islands__rules-icon {
+  color: #00f0ff;
+  font-size: 0.6rem;
+}
+
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.015); }
+}
+
+@keyframes levelBarIn {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+
+@media (max-width: 900px) {
+  .islands__content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .islands__visual {
+    transform: translateY(40px);
+  }
+  .islands__visual--visible {
+    transform: translateY(0);
+  }
+  .islands__info {
+    transform: translateY(40px);
+  }
+  .islands__info--visible {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .islands {
+    padding: 5rem 0;
+  }
+  .islands__lot {
+    grid-template-columns: 50px 1fr;
+  }
+  .islands__lot-price {
+    grid-column: 1 / -1;
+  }
+}
